@@ -20,7 +20,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class NetworkHandler {
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "2";
     public static final SimpleChannel INSTANCE = NetworkRegistry.newSimpleChannel(
             new ResourceLocation("talisman_jackiechan", "main"),
             () -> PROTOCOL_VERSION,
@@ -45,6 +45,10 @@ public class NetworkHandler {
                 RoosterControlPacket::encode,
                 RoosterControlPacket::decode,
                 RoosterControlPacket::handle);
+        INSTANCE.registerMessage(messageID++, RoosterControlSyncPacket.class,
+                RoosterControlSyncPacket::encode,
+                RoosterControlSyncPacket::decode,
+                RoosterControlSyncPacket::handle);
         INSTANCE.registerMessage(messageID++, MonkeyTransformPacket.class,
                 MonkeyTransformPacket::encode,
                 MonkeyTransformPacket::decode,

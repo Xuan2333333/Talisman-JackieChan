@@ -68,13 +68,17 @@ public class AddItemLootModifier extends LootModifier {
         }
 
         ResourceLocation selfId = ForgeRegistries.ITEMS.getKey(item);
-        boolean selfAlreadyObtained = uniqueMode
+        boolean selfIsUnique = uniqueMode
                 && selfId != null
-                && TalismanItemProtectionHandler.isProtectedItem(new ItemStack(item))
-                && data.isObtained(selfId);
+                && TalismanItemProtectionHandler.isProtectedItem(new ItemStack(item));
+        boolean selfAlreadyObtained = selfIsUnique && data.isObtained(selfId);
 
         if (!selfAlreadyObtained && context.getRandom().nextFloat() < chance) {
             generatedLoot.add(new ItemStack(item));
+
+            if (selfIsUnique) {
+                data.markObtained(selfId);
+            }
         }
 
         return generatedLoot;

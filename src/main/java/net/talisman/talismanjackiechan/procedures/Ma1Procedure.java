@@ -23,8 +23,8 @@ public class Ma1Procedure {
 				}
 			}
 
-			living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 5));
-			living.addEffect(new MobEffectInstance(MobEffects.SATURATION, 40, 5));
+			living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 5, false, false, true));
+			living.addEffect(new MobEffectInstance(MobEffects.SATURATION, 40, 5, false, false, true));
 		}
 	}
 }

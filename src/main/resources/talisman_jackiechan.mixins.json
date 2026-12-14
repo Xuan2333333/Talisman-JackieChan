@@ -9,7 +9,8 @@
     "EntityAccessor",
     "RabbitAccessor",
     "MixinPlayerMorphSize",
-    "MixinSpiderClimb"
+    "MixinSpiderClimb",
+    "MixinMemoryAccessorGuard"
   ],
   "client": [
     "MixinClientPlayerEntity",

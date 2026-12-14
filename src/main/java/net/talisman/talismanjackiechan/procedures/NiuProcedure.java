@@ -14,7 +14,14 @@ public class NiuProcedure {
 
 			int amplifier = (int) Math.round(Math.pow(exp, 0.25));
 
-			living.addEffect(new MobEffectInstance(TalismanEffects.OX_POWER.get(), 60, amplifier));
+			living.addEffect(new MobEffectInstance(
+					TalismanEffects.OX_POWER.get(),
+					60,
+					amplifier,
+					false,
+					false,
+					true
+			));
 		}
 	}
 }

@@ -4,7 +4,6 @@ package net.talisman.talismanjackiechan.init;
 import net.talisman.talismanjackiechan.client.renderer.TalismanPowerRenderer;
 import net.talisman.talismanjackiechan.client.renderer.ShenduRenderer;
 import net.talisman.talismanjackiechan.client.renderer.PufferPowerRenderer;
-import net.talisman.talismanjackiechan.client.renderer.LoPeiRenderer;
 import net.talisman.talismanjackiechan.client.renderer.HsiWuRenderer;
 import net.talisman.talismanjackiechan.client.renderer.EvilselfRenderer;
 
@@ -23,7 +22,6 @@ public class TalismanJackiechanModEntityRenderers {
 		event.registerEntityRenderer(TalismanJackiechanModEntities.PIG_TALISMAN_POWER.get(), ThrownItemRenderer::new);
 		event.registerEntityRenderer(TalismanJackiechanModEntities.PUFFER_POWER.get(), PufferPowerRenderer::new);
 		event.registerEntityRenderer(TalismanJackiechanModEntities.EVILSELF.get(), EvilselfRenderer::new);
-		event.registerEntityRenderer(TalismanJackiechanModEntities.LO_PEI.get(), LoPeiRenderer::new);
 		event.registerEntityRenderer(TalismanJackiechanModEntities.HSI_WU.get(), HsiWuRenderer::new);
 		event.registerEntityRenderer(TalismanJackiechanModEntities.SHENDU.get(), ShenduRenderer::new);
 		//event.registerEntityRenderer(TalismanJackiechanModEntities.PIG_TALISMAN_POWER.get(), PigTalismanPowerRenderer::new);

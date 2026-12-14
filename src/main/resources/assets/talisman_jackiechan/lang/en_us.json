@@ -148,6 +148,7 @@
   "gui.talisman_jackiechan.rooster_distance": "Control Distance: %s",
   "effect.talisman_jackiechan.lack_yin": "Yin Absence",
   "effect.talisman_jackiechan.lack_yang": "Yang Absence",
+  "effect.talisman_jackiechan.lo_pei_paralysis": "Paralysis",
   "entity.talisman_jackiechan.evilself.name.yin": "%s's Yin-self",
   "entity.talisman_jackiechan.evilself.name.yang": "%s's Yang-self",
   "gui.talisman_jackiechan.rabbit_talisman.confirm": "Confirm",

@@ -66,6 +66,15 @@ public class HouPlayerTickHandler {
     }
 
     @SubscribeEvent
+    public static void onClone(PlayerEvent.Clone event) {
+
+        if (event.getEntity() instanceof ServerPlayer player) {
+            net.talisman.talismanjackiechan.item.RoosterTalismanItem.requestResync(player);
+            net.talisman.talismanjackiechan.item.RoosterTalismanItem.updateFlight(player, true);
+        }
+    }
+
+    @SubscribeEvent
     public static void onChangeDim(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) resyncMorph(player);
     }
@@ -80,9 +89,8 @@ public class HouPlayerTickHandler {
         }
         Hou1Procedure.syncMorph(player, active, typeId);
 
-        if (active) {
-            net.talisman.talismanjackiechan.item.RoosterTalismanItem.updateFlight(player);
-        }
+        net.talisman.talismanjackiechan.item.RoosterTalismanItem.requestResync(player);
+        net.talisman.talismanjackiechan.item.RoosterTalismanItem.updateFlight(player, true);
         player.refreshDimensions();
 
         for (ServerPlayer other : player.server.getPlayerList().getPlayers()) {

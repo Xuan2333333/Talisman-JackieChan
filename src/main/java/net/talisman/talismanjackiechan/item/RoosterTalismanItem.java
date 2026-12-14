@@ -28,6 +28,12 @@ import java.util.List;
 public class RoosterTalismanItem extends Item implements ICurioItem {
 
 	public static final String TAG_GRANTED_MAYFLY = "talisman_granted_mayfly";
+	private static final String TAG_RESYNC_TICKS = "talisman_flight_resync_ticks";
+
+	public static void requestResync(ServerPlayer player) {
+		if (player == null) return;
+		player.getPersistentData().putInt(TAG_RESYNC_TICKS, 40);
+	}
 
 	public RoosterTalismanItem() {
 		super(new Item.Properties().stacksTo(1).durability(0).rarity(Rarity.EPIC));
@@ -69,33 +75,58 @@ public class RoosterTalismanItem extends Item implements ICurioItem {
 	}
 
 	public static void updateFlight(Entity entity) {
+		updateFlight(entity, false);
+	}
+
+	public static void updateFlight(Entity entity, boolean forceSync) {
 		if (!(entity instanceof ServerPlayer player)) {
 			return;
 		}
 		if (player.level().isClientSide()) {
 			return;
 		}
-		if (player.gameMode.getGameModeForPlayer() == GameType.CREATIVE
-				|| player.gameMode.getGameModeForPlayer() == GameType.SPECTATOR) {
+
+		GameType mode = player.gameMode.getGameModeForPlayer();
+		if (mode == GameType.CREATIVE || mode == GameType.SPECTATOR) {
+			player.getPersistentData().remove(TAG_GRANTED_MAYFLY);
 			return;
 		}
 
-		boolean morphFly = Hou1Procedure.isPlayerTransformed(player)
-				&& Hou1Procedure.canFlyForm(Hou1Procedure.getPlayerForm(player));
-		boolean shouldGrant = hasRoosterTalisman(player) || morphFly;
-
 		CompoundTag data = player.getPersistentData();
 
+		int resync = data.getInt(TAG_RESYNC_TICKS);
+		if (resync > 0) {
+			data.putInt(TAG_RESYNC_TICKS, resync - 1);
+			forceSync = true;
+		}
+
+		Boolean hasTalisman = hasRoosterTalismanOrNull(player);
+		if (hasTalisman == null) {
+			return;
+		}
+
+		boolean shouldGrant = hasTalisman || isMorphFlight(player);
+
 		if (shouldGrant) {
+			boolean changed = false;
 			if (!player.getAbilities().mayfly) {
 				player.getAbilities().mayfly = true;
+				changed = true;
+			}
+			if (!data.getBoolean(TAG_GRANTED_MAYFLY)) {
+				data.putBoolean(TAG_GRANTED_MAYFLY, true);
+				changed = true;
+			}
+			if (changed || forceSync) {
 				player.onUpdateAbilities();
 			}
-			data.putBoolean(TAG_GRANTED_MAYFLY, true);
 			return;
 		}
 
 		if (!data.getBoolean(TAG_GRANTED_MAYFLY)) {
+			if (forceSync) {
+				player.onUpdateAbilities();
+			}
 			return;
 		}
 
@@ -103,7 +134,24 @@ public class RoosterTalismanItem extends Item implements ICurioItem {
 		if (player.getAbilities().mayfly) {
 			player.getAbilities().mayfly = false;
 			player.getAbilities().flying = false;
-			player.onUpdateAbilities();
+		}
+		player.onUpdateAbilities();
+	}
+
+	private static Boolean hasRoosterTalismanOrNull(ServerPlayer player) {
+		try {
+			return hasRoosterTalisman(player);
+		} catch (Throwable ignored) {
+			return null;
+		}
+	}
+
+	private static boolean isMorphFlight(ServerPlayer player) {
+		try {
+			return Hou1Procedure.isPlayerTransformed(player)
+					&& Hou1Procedure.canFlyForm(Hou1Procedure.getPlayerForm(player));
+		} catch (Throwable ignored) {
+			return false;
 		}
 	}
 

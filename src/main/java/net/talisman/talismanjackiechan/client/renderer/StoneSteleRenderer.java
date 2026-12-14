@@ -29,8 +29,8 @@ public class StoneSteleRenderer implements BlockEntityRenderer<StoneSteleBlockEn
     private static final float AREA_LEFT  = 0.28f;
     private static final float AREA_RIGHT = 0.72f;
 
-    private static final float Z_FRONT = 0.38f;
-    private static final float Z_BACK = 0.68f;
+    private static final float Z_FRONT = 0.39f;
+    private static final float Z_BACK = 0.58f;
 
     private static int getTextColor() {
         try {

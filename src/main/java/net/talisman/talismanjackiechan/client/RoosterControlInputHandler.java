@@ -46,6 +46,14 @@ public class RoosterControlInputHandler {
             return;
         }
 
+        if (RoosterControlledClient.isControlled()) {
+            if (controlling) {
+                stopControl();
+            }
+            wasRightDown = false;
+            return;
+        }
+
         try {
             if (ClientFreeCamera.isActive()) {
                 if (controlling) {

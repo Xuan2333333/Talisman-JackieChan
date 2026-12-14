@@ -9,13 +9,13 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 public class LackYinEffect extends MobEffect {
 
     public LackYinEffect() {
-        super(MobEffectCategory.NEUTRAL, 0x6A1B9A);
+        super(MobEffectCategory.NEUTRAL, 0xEF6C00);
         this.addAttributeModifier(Attributes.ATTACK_DAMAGE,
-                "8b9c0d1e-1111-1111-1111-000000000001",
-                -0.2D, AttributeModifier.Operation.MULTIPLY_TOTAL);
-        this.addAttributeModifier(Attributes.MAX_HEALTH,
-                "8b9c0d1e-1111-1111-1111-000000000002",
+                "8b9c0d1e-2222-2222-2222-000000000001",
                 0.2D, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        this.addAttributeModifier(Attributes.MAX_HEALTH,
+                "8b9c0d1e-2222-2222-2222-000000000002",
+                -0.2D, AttributeModifier.Operation.MULTIPLY_TOTAL);
     }
 
     @Override

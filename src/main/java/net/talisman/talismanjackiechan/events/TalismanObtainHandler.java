@@ -37,6 +37,25 @@ public class TalismanObtainHandler {
 
         ItemStack offhand = player.getOffhandItem();
         tryMarkStack(data, offhand);
+
+        scanCurios(player, data);
+    }
+
+    private static void scanCurios(ServerPlayer player, TalismanObtainedData data) {
+        try {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("curios")) return;
+            var opt = top.theillusivec4.curios.api.CuriosApi.getCuriosHelper().getCuriosHandler(player);
+            if (!opt.isPresent()) return;
+            var handler = opt.orElse(null);
+            if (handler == null) return;
+            for (var stacksHandler : handler.getCurios().values()) {
+                if (stacksHandler == null) continue;
+                for (int i = 0; i < stacksHandler.getSlots(); i++) {
+                    tryMarkStack(data, stacksHandler.getStacks().getStackInSlot(i));
+                }
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void tryMarkStack(TalismanObtainedData data, ItemStack stack) {

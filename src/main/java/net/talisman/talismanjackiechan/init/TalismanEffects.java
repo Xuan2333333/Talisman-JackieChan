@@ -6,8 +6,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.talisman.talismanjackiechan.effect.OxPowerEffect;
-import net.talisman.talismanjackiechan.effect.LackYinEffect;
 import net.talisman.talismanjackiechan.effect.LackYangEffect;
+import net.talisman.talismanjackiechan.effect.LackYinEffect;
+import net.talisman.talismanjackiechan.effect.LoPeiParalysisEffect;
 
 public class TalismanEffects {
     public static final DeferredRegister<MobEffect> REGISTRY =
@@ -17,8 +18,11 @@ public class TalismanEffects {
             REGISTRY.register("ox_power", () -> new OxPowerEffect(MobEffectCategory.BENEFICIAL, 0xFFD700));
 
     public static final RegistryObject<MobEffect> LACK_YIN =
-            REGISTRY.register("lack_yin", LackYinEffect::new);
+            REGISTRY.register("lack_yin", LackYangEffect::new);
 
     public static final RegistryObject<MobEffect> LACK_YANG =
-            REGISTRY.register("lack_yang", LackYangEffect::new);
+            REGISTRY.register("lack_yang", LackYinEffect::new);
+
+    public static final RegistryObject<MobEffect> LO_PEI_PARALYSIS =
+            REGISTRY.register("lo_pei_paralysis", LoPeiParalysisEffect::new);
 }

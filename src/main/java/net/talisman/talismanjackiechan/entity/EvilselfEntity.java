@@ -9,7 +9,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -32,7 +31,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PlayMessages;
-import net.talisman.talismanjackiechan.entity.ai.TrampleFarmGoal;
 import net.talisman.talismanjackiechan.init.TalismanJackiechanModEntities;
 import net.talisman.talismanjackiechan.init.TalismanJackiechanModItems;
 import net.talisman.talismanjackiechan.item.TigerTalismanItem;
@@ -168,7 +166,6 @@ public class EvilselfEntity extends Monster {
 				return this.mob.getBbWidth() * this.mob.getBbWidth() + e.getBbWidth();
 			}
 		});
-		this.goalSelector.addGoal(2, new TrampleFarmGoal(this));
 		this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1.0D));
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(5, new FloatGoal(this));
@@ -233,7 +230,7 @@ public class EvilselfEntity extends Monster {
 		setPairId("");
 	}
 
-	@Override public MobType getMobType() { return MobType.UNDEAD; }
+	@Override public MobType getMobType() { return MobType.UNDEFINED; }
 	@Override public boolean removeWhenFarAway(double d) { return false; }
 	@Override public double getMyRidingOffset() { return -0.35D; }
 	@Override public boolean shouldDespawnInPeaceful() { return false; }

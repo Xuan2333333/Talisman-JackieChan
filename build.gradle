@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev.legacyforge' version '2.0.115'
 }
 
-version = '1.1.18'
+version = '1.1.19'
 base.archivesName = "talisman-jackiechan"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -11,21 +11,40 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 legacyForge {
     version = "1.20.1-47.4.10"
 }
-
-
+repositories.clear()
 repositories {
+    maven { url = "https://maven.minecraftforge.net/" }
+    maven { url = "https://libraries.minecraft.net/" }
+
+    maven { url = "https://neoforged.forgecdn.net/releases" }
+    maven { url = "https://neoforged.forgecdn.net/mojang-meta" }
     maven { url = "https://maven.theillusivec4.top/" }
     maven { url = "https://www.cursemaven.com" }
     flatDir {
         dirs 'libs'
     }
+    maven {
+        name = 'GeckoLib'
+        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroupByRegex("software\\.bernie.*")
+            includeGroup("com.eliotlash.mclib")
+        }
+    }
 }
 
 dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    implementation "top.theillusivec4.curios:curios-forge:5.14.1+1.20.1"
-}
 
+    compileOnly "top.theillusivec4.curios:curios-forge:5.14.1+1.20.1:api"
+    runtimeOnly "top.theillusivec4.curios:curios-forge:5.14.1+1.20.1"
+
+    modImplementation("software.bernie.geckolib:geckolib-forge-1.20.1:4.7.1.1") {
+        transitive = false
+    }
+    implementation "com.eliotlash.mclib:mclib:20"
+
+}
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

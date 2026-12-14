@@ -5,7 +5,7 @@ license="GNU General Public License version 3 (GPLv3)"
 
 [[mods]]
 modId="talisman_jackiechan"
-version="1.1.18"
+version="1.1.19"
 displayName="Talisman JackieChan"
 displayURL="https://modrinth.com/mod/talisman-jackiechan"
 logoFile= "long.png"
@@ -18,6 +18,13 @@ modId="curios"
 mandatory=true
 versionRange="[5.0.0,)"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies.talisman_jackiechan]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.7.0,5.0.0)"
+ordering="AFTER"
 side="BOTH"
 
 [[dependencies.talisman_jackiechan]]

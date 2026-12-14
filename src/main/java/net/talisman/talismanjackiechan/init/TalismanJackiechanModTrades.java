@@ -69,36 +69,6 @@ public class TalismanJackiechanModTrades {
 			event.getTrades().get(1).add(new BasicItemListing(new ItemStack(Items.EMERALD, 4), new ItemStack(Items.ENDER_EYE), new ItemStack(Blocks.ENDER_CHEST), 10, 5, 0.05f));
 		}
 		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.CHORUS_FRUIT, 64), new ItemStack(TalismanJackiechanModItems.RAT_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.DRAGON_BREATH), new ItemStack(TalismanJackiechanModItems.HORSE_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.TOTEM_OF_UNDYING), new ItemStack(TalismanJackiechanModItems.DOG_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.FEATHER, 64), new ItemStack(TalismanJackiechanModItems.ROOSTER_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.NETHERITE_INGOT, 5), new ItemStack(TalismanJackiechanModItems.TIGER_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.RABBIT_FOOT, 15), new ItemStack(TalismanJackiechanModItems.RABBIT_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.LEATHER, 64), new ItemStack(TalismanJackiechanModItems.OX_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.EXPERIENCE_BOTTLE, 8), new ItemStack(TalismanJackiechanModItems.MONKEY_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.GOLDEN_CARROT, 64), new ItemStack(TalismanJackiechanModItems.SNAKE_TALISMAN.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR), new ItemStack(Items.MUTTON, 64), new ItemStack(TalismanJackiechanModItems.SHEEP_TALISMAN.get()), 1, 10, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
 			event.getTrades().get(2).add(new BasicItemListing(new ItemStack(Items.EMERALD, 15), new ItemStack(Items.DIAMOND, 4), new ItemStack(Items.DIAMOND_HORSE_ARMOR), 10, 10, 0.05f));
 		}
 		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
@@ -114,13 +84,7 @@ public class TalismanJackiechanModTrades {
 			event.getTrades().get(2).add(new BasicItemListing(new ItemStack(Items.EMERALD, 3), new ItemStack(Blocks.SCULK_VEIN), 20, 5, 0.05f));
 		}
 		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR, 2), new ItemStack(Items.GOLD_NUGGET), new ItemStack(TalismanJackiechanModItems.LO_PEI_STATUE.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
 			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.EMERALD, 2), new ItemStack(Items.DIAMOND), new ItemStack(TalismanJackiechanModItems.MASK_HELMET.get()), 1, 5, 0.05f));
-		}
-		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
-			event.getTrades().get(5).add(new BasicItemListing(new ItemStack(Items.NETHER_STAR, 2), new ItemStack(Items.DRAGON_EGG), new ItemStack(TalismanJackiechanModItems.DRAGON_TALISMAN.get()), 1, 5, 0.05f));
 		}
 		if (event.getType() == TalismanJackiechanModVillagerProfessions.ACHMAGE.get()) {
 			event.getTrades().get(1).add(new BasicItemListing(new ItemStack(Items.EMERALD, 16), new ItemStack(TalismanJackiechanModBlocks.LOTUS_POD.get()), 10, 5, 0.05f));

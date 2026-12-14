@@ -1,13 +1,7 @@
 
 package net.talisman.talismanjackiechan.init;
 
-import net.talisman.talismanjackiechan.entity.TalismanPowerEntity;
-import net.talisman.talismanjackiechan.entity.ShenduEntity;
-import net.talisman.talismanjackiechan.entity.PufferPowerEntity;
-import net.talisman.talismanjackiechan.entity.PigTalismanPowerEntity;
-import net.talisman.talismanjackiechan.entity.LoPeiEntity;
-import net.talisman.talismanjackiechan.entity.HsiWuEntity;
-import net.talisman.talismanjackiechan.entity.EvilselfEntity;
+import net.talisman.talismanjackiechan.entity.*;
 import net.talisman.talismanjackiechan.TalismanJackiechanMod;
 
 import net.minecraftforge.registries.RegistryObject;
@@ -51,7 +45,13 @@ public class TalismanJackiechanModEntities {
 	private static <T extends Entity> RegistryObject<EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {
 		return REGISTRY.register(registryname, () -> (EntityType<T>) entityTypeBuilder.build(registryname));
 	}
-
+	public static final RegistryObject<EntityType<ScrollProjectileEntity>> SCROLL_PROJECTILE = register("scroll_projectile",
+			EntityType.Builder.<ScrollProjectileEntity>of(ScrollProjectileEntity::new, MobCategory.MISC)
+					.setCustomClientFactory(ScrollProjectileEntity::new)
+					.setShouldReceiveVelocityUpdates(true)
+					.setTrackingRange(64)
+					.setUpdateInterval(1)
+					.sized(0.5f, 0.5f));
 	@SubscribeEvent
 	public static void init(FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {

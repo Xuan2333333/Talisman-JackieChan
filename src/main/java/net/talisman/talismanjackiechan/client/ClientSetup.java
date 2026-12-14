@@ -10,6 +10,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.talisman.talismanjackiechan.TalismanJackiechanMod;
 import net.talisman.talismanjackiechan.client.gui.StoneSteleScreen;
 import net.talisman.talismanjackiechan.client.renderer.EvilselfRenderer;
+import net.talisman.talismanjackiechan.client.renderer.LoPeiRenderer; // 新增导入
+import net.talisman.talismanjackiechan.client.renderer.ScrollRenderer;
 import net.talisman.talismanjackiechan.client.renderer.StoneSteleRenderer;
 import net.talisman.talismanjackiechan.init.TalismanJackiechanModBlockEntities;
 import net.talisman.talismanjackiechan.init.TalismanJackiechanModEntities;
@@ -22,12 +24,12 @@ public class ClientSetup {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             EntityRenderers.register(TalismanJackiechanModEntities.EVILSELF.get(), EvilselfRenderer::new);
-
             MenuScreens.register(TalismanJackiechanModMenus.STONE_STELE.get(), StoneSteleScreen::new);
         });
 
         PigLaserInputHandler.init();
         RoosterControlInputHandler.init();
+        RoosterControlledClient.init();
         MonkeyTalismanInputHandler.init();
         HouMorphClient.init();
         TalismanHotkeyHandler.init();
@@ -41,5 +43,11 @@ public class ClientSetup {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(TalismanJackiechanModBlockEntities.STONE_STELE.get(),
                 StoneSteleRenderer::new);
+
+        event.registerEntityRenderer(TalismanJackiechanModEntities.SCROLL_PROJECTILE.get(),
+                ScrollRenderer::new);
+
+        event.registerEntityRenderer(TalismanJackiechanModEntities.LO_PEI.get(),
+                LoPeiRenderer::new);
     }
 }

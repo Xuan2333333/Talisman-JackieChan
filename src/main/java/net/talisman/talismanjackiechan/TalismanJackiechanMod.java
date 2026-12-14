@@ -145,9 +145,10 @@ public class TalismanJackiechanMod {
 
 	@SubscribeEvent
 	public void onPlayerTick(TickEvent.PlayerTickEvent event) {
+		if (event.phase == TickEvent.Phase.END) {
+			RoosterTalismanItem.updateFlight(event.player);
+		}
 		SheProcedure.updateInvisibility(event.player);
-		if (event.phase != TickEvent.Phase.END) return;
-		RoosterTalismanItem.updateFlight(event.player);
 	}
 
 }

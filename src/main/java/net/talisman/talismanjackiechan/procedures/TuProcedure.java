@@ -21,7 +21,7 @@ public class TuProcedure {
 					40,
 					Math.max(0, tu - 1),
 					false,
-					true,
+					false,
 					true
 			));
 		} else {
